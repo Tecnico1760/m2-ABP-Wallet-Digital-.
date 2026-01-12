@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Wallet - Login</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+    <link rel="stylesheet" href="./assets/css/index.css">
+    <script defer src="./assets/js/index.js"></script>
+</head>
+<body>
+    <div class="wallet-container">
+        <div class="wallet-card">
+            <h2 class="wallet-title">Billetera Digital</h2>
+            <form id="form-login">
+                <div class="form-group wallet-input-group">
+                    <label for="email">Email:</label>
+                    <input type="email" class="form-control wallet-input" id="email" placeholder="Ingresa tu email" required value="admin@admin.cl">
+                </div>
+                <div class="form-group wallet-input-group">
+                    <label for="password">Contraseña:</label>
+                    <input type="password" class="form-control wallet-input" id="password" placeholder="Ingresa tu contraseña" autocomplete="false" required value="123456">
+                </div>
+                <button type="submit" class="btn wallet-btn-login">Iniciar Sesión</button>
+            </form>
+            <a href="menu.html" class="btn wallet-btn-menu d-none" id="link-menu">Ir al Menú Principal</a>
+        </div>
+    </div>
+</body>
+</html>

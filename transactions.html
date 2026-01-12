@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wallet - Últimos Movimientos</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh; padding: 20px; font-family: Arial, sans-serif;
+        }
+        .container {
+            max-width: 500px; margin: 0 auto; background: rgba(255,255,255,0.95);
+            border-radius: 24px; padding: 32px; box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        .title { text-align: center; color: #2c3e50; font-size: 2.2em; margin-bottom: 24px; font-weight: bold; }
+        .balance-card {
+            background: linear-gradient(145deg, #28a745, #34ce57); color: white;
+            padding: 24px; border-radius: 20px; text-align: center; margin-bottom: 32px;
+            box-shadow: 0 12px 32px rgba(40,167,69,0.3);
+        }
+        .count { font-size: 1.4em; font-weight: 600; }
+        
+        .transactions-list { list-style: none; padding: 0; max-height: 500px; overflow-y: auto; }
+        .transaction-item { margin-bottom: 16px; }
+        .transaction-card {
+            padding: 24px; border-radius: 20px; background: linear-gradient(145deg, #fff, #f8f9fa);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.12); transition: all 0.3s ease; cursor: pointer;
+            border-left: 5px solid transparent;
+        }
+        .transaction-card:hover { transform: translateY(-3px); box-shadow: 0 16px 40px rgba(0,0,0,0.2); }
+        .transaction-card.ingreso { border-left-color: #28a745; }
+        .transaction-card.egreso { border-left-color: #dc3545; }
+        
+        .transaction-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
+        .transaction-date { font-size: 0.9rem; color: #666; font-weight: 500; }
+        .transaction-glosa { font-size: 1.1rem; font-weight: 600; color: #2c3e50; margin-bottom: 12px; }
+        .transaction-monto { 
+            font-size: 1.4rem; font-weight: 700; padding: 10px 20px; 
+            border-radius: 25px; display: inline-block; 
+        }
+        .monto-ingreso { color: #28a745; background: rgba(40,167,69,0.15); }
+        .monto-egreso { color: #dc3545; background: rgba(220,53,69,0.15); }
+        
+        .btn { 
+            display: block; width: 100%; background: #6c757d; color: white; 
+            text-decoration: none; text-align: center; padding: 16px; 
+            border-radius: 16px; font-weight: 600; font-size: 1.1rem;
+        }
+        .btn:hover { background: #5a6268; color: white; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">📊 Últimos Movimientos</h1>
+        
+        <div class="balance-card">
+            <div style="opacity: 0.9; margin-bottom: 8px; font-size: 1.1rem;">Total operaciones</div>
+            <div class="count">
+                <span id="totalTransacciones">2</span>
+            </div>
+        </div>
+
+        <ul class="transactions-list" id="historialTransaccionesDOM">
+            <!-- Transacciones se generan aquí -->
+        </ul>
+
+        <a href="menu.html" class="btn">🏠 Volver al Menú Principal</a>
+    </div>
+
+    <script>
+        // LÓGICA ORIGINAL EXACTA
+        let saldo = localStorage.getItem("saldo") ? Number(localStorage.getItem("saldo")) : 15000;
+        if (!localStorage.getItem("saldo")) localStorage.setItem("saldo", saldo);
+
+        function descontarSaldo(monto) {
+            saldo = saldo - monto;
+            if (saldo < 0) { alert("❌ Fondos insuficientes"); return null; }
+            localStorage.setItem("saldo", saldo);
+            return saldo;
+        }
+
+        function aumentarSaldo(monto) {
+            saldo = saldo + monto;
+            localStorage.setItem("saldo", saldo);
+            return saldo;
+        }
+
+        // TRANSACCIONES FICTICIAS ORIGINALES
+        let historialTransacciones = [
+            {
+                monto: 1000, origen: "Cuenta personal", destino: "Carlitos",
+                glosa: "💸 Transferencia a Carlitos", ingreso: 0, egreso: 1000,
+                fecha: new Date(Date.now() - 3600000)
+            },
+            {
+                monto: 2000, origen: "Cuenta personal", destino: "Cuenta personal",
+                glosa: "💰 Depósito a misma cuenta", ingreso: 2000, egreso: 0,
+                fecha: new Date(Date.now() - 86400000)
+            }
+        ];
+
+        // FUNCIÓN RENDER ORIGINAL MEJORADA VISUALMENTE
+        function agregarTransaccionesDOM() {
+            const lista = document.getElementById('historialTransaccionesDOM');
+            let html = '';
+
+            historialTransacciones.forEach(function(transaccion) {
+                const fecha = new Date(transaccion.fecha).toLocaleString('es-CL', {
+                    day: '2-digit', month: '2-digit', year: '2-digit',
+                    hour: '2-digit', minute: '2-digit'
+                }).replace(',', '');
+                
+                const monto = Math.abs(transaccion.monto).toLocaleString('es-CL');
+                const esIngreso = transaccion.ingreso > 0;
+                const tipoClase = esIngreso ? 'ingreso' : 'egreso';
+                const montoClase = esIngreso ? 'monto-ingreso' : 'monto-egreso';
+
+                html += `
+                    <li class="transaction-item">
+                        <div class="transaction-card ${tipoClase}">
+                            <div class="transaction-header">
+                                <div class="transaction-date">${fecha}</div>
+                            </div>
+                            <div class="transaction-glosa">${transaccion.glosa}</div>
+                            <span class="transaction-monto ${montoClase}">
+                                ${esIngreso ? '+' : '-'}$ ${monto}
+                            </span>
+                        </div>
+                    </li>
+                `;
+            });
+
+            lista.innerHTML = html;
+            document.getElementById('totalTransacciones').textContent = historialTransacciones.length;
+        }
+
+        // INICIALIZAR
+        document.addEventListener('DOMContentLoaded', agregarTransaccionesDOM);
+    </script>
+</body>
+</html>

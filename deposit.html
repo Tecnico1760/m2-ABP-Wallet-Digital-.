@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wallet - Depositar</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="./assets/css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="./assets/js/validaLogin.js"></script>
+    <script src="./assets/js/logica_global.js"></script>
+    <script defer src="./assets/js/deposit.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <div class="header-section text-center mb-5">
+            <h1 class="title mb-4">💰 Depositar</h1>
+            <div class="balance-card">
+                <div class="balance-label">Saldo actual</div>
+                <div class="saldo-display">$<span id="monto-saldo">1.234.567,89</span></div>
+            </div>
+        </div>
+
+        <!-- FORMULARIO DEPOSITO -->
+        <div class="deposit-section">
+            <form id="form-deposit">
+                <div class="input-group mb-4">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text">$</span>
+                    </div>
+                    <input type="number" class="form-control deposit-input" id="depositAmount" 
+                           placeholder="0" min="1000" step="1000" required>
+                    <div class="input-group-append">
+                        <span class="input-group-text">.00</span>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-success btn-lg btn-block deposit-btn">
+                    ✅ Realizar Depósito
+                </button>
+            </form>
+
+            <!-- RESUMEN DEPOSITO -->
+            <div class="deposit-summary mt-4" id="depositSummary" style="display: none;">
+                <div class="alert alert-success">
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-check-circle fa-2x mr-3"></i>
+                        <div>
+                            <h4 id="depositConfirmTitle"></h4>
+                            <p id="depositConfirmAmount"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BOTONES NAVEGACIÓN -->
+        <div class="nav-buttons mt-5">
+            <a href="menu.html" class="btn btn-secondary btn-lg btn-block d-flex align-items-center justify-content-center">
+            🏠 Menú Principal
+            </a>
+        </div>
+    </div>
+</body>
+</html>
